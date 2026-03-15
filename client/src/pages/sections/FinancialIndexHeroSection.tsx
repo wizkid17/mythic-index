@@ -41,39 +41,42 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
   };
 
   return (
-    <div className="flex w-full items-center bg-[#f6f8f7] pt-2 pb-20 px-8">
+    <div className="flex w-full items-center bg-[#f6f8f7] pt-4 pb-20 px-8">
       <div className="flex w-full max-w-screen-xl mx-auto items-center gap-16">
         {/* Left column: text + signup */}
         <div className="flex flex-col flex-1 gap-8 min-w-0">
-          {/* Badge / waitlist pill */}
-          <div className="inline-flex">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#1f70641a] rounded-full border border-solid border-[#1f706433]">
-              <div className="flex w-2 h-2 items-center justify-center relative flex-shrink-0">
-                <div className="absolute w-full h-full top-0 left-0 bg-[#1f7064] rounded-full opacity-75" />
-                <div className="relative w-2 h-2 bg-[#1f7064] rounded-full" />
-              </div>
-              <div className="font-bold text-[#1f7064] text-xs tracking-[0.60px] leading-4 [font-family:'Inter',Helvetica]">
-                JOIN 2,300+ INVESTORS ALREADY ON THE WAITLIST
+          {/* Badge + Heading grouped with 16px gap */}
+          <div className="flex flex-col gap-4">
+            {/* Badge / waitlist pill */}
+            <div className="inline-flex">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#1f70641a] rounded-full border border-solid border-[#1f706433]">
+                <div className="flex w-2 h-2 items-center justify-center relative flex-shrink-0">
+                  <div className="absolute w-full h-full top-0 left-0 bg-[#1f7064] rounded-full opacity-75" />
+                  <div className="relative w-2 h-2 bg-[#1f7064] rounded-full" />
+                </div>
+                <div className="font-bold text-[#1f7064] text-xs tracking-[0.60px] leading-4 [font-family:'Inter',Helvetica]">
+                  JOIN 2,300+ INVESTORS ALREADY ON THE WAITLIST
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Heading and description */}
-          <div className="flex flex-col gap-5">
-            <div className="[font-family:'Inter',Helvetica] font-normal text-transparent text-5xl tracking-[-1.20px] leading-[1.1]">
-              <span className="font-black text-slate-900">
-                The Financial Index
-                <br />
-                for{" "}
-              </span>
-              <span className="font-black text-[#1f7064]">Trading Cards</span>
+            {/* Heading and description */}
+            <div className="flex flex-col gap-5">
+              <div className="[font-family:'Inter',Helvetica] font-normal text-transparent text-5xl tracking-[-1.20px] leading-[1.1]">
+                <span className="font-black text-slate-900">
+                  The Financial Index
+                  <br />
+                  for{" "}
+                </span>
+                <span className="font-black text-[#1f7064]">Trading Cards</span>
+              </div>
+
+              <p className="[font-family:'Inter',Helvetica] font-normal text-slate-600 text-xl tracking-[0] leading-[1.65] max-w-lg">
+                Track real-time prices and analyze sealed investments with
+                investor-grade precision. Professional analytics for the modern
+                Magic: The Gathering collector.
+              </p>
             </div>
-
-            <p className="[font-family:'Inter',Helvetica] font-normal text-slate-600 text-xl tracking-[0] leading-[1.65] max-w-lg">
-              Track real-time prices and analyze sealed investments with
-              investor-grade precision. Professional analytics for the modern
-              Magic: The Gathering collector.
-            </p>
           </div>
 
           {/* Signup card */}
