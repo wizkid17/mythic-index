@@ -41,7 +41,7 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
   };
 
   return (
-    <div className="flex w-full items-center bg-[#f6f8f7] py-20 px-8">
+    <div className="flex w-full items-center bg-[#f6f8f7] pt-2 pb-20 px-8">
       <div className="flex w-full max-w-screen-xl mx-auto items-center gap-16">
         {/* Left column: text + signup */}
         <div className="flex flex-col flex-1 gap-8 min-w-0">
