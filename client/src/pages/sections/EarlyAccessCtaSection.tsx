@@ -7,47 +7,41 @@ export const EarlyAccessCtaSection = (): JSX.Element => {
   const [email, setEmail] = useState("");
 
   return (
-    <section className="flex w-full flex-col items-center px-4 py-20 bg-[#e9f1f0]">
-      <div className="flex flex-col items-center gap-10 w-full max-w-screen-md">
+    <section className="flex w-full flex-col items-center px-8 py-24 bg-[#e9f1f0]">
+      <div className="flex flex-col items-center gap-12 w-full max-w-2xl">
         {/* Heading block */}
-        <div className="flex flex-col items-center gap-4 w-full">
-          <h1 className="[font-family:'Inter',Helvetica] font-black text-slate-900 text-4xl text-center tracking-[0] leading-10">
-            Be first to access
-            <br />
-            Mythic Index
+        <div className="flex flex-col items-center gap-5 w-full">
+          <h1 className="[font-family:'Inter',Helvetica] font-black text-slate-900 text-5xl text-center tracking-[-1px] leading-[1.15]">
+            Be first to access Mythic Index
           </h1>
 
-          <p className="[font-family:'Inter',Helvetica] font-normal text-slate-600 text-lg text-center tracking-[0] leading-7">
-            Join the elite collectors waiting for the
-            <br />
-            future of collectible finance.
+          <p className="[font-family:'Inter',Helvetica] font-normal text-slate-600 text-xl text-center tracking-[0] leading-7">
+            Join the elite collectors waiting for the future of collectible
+            finance.
           </p>
         </div>
 
         {/* Form card */}
         <Card className="relative w-full bg-white rounded-2xl border border-solid border-[#d3e4e1] shadow-[0px_8px_10px_-6px_#0000001a,0px_20px_25px_-5px_#0000001a]">
           <CardContent className="flex flex-col items-start gap-4 p-6">
-            {/* Input and button group */}
-            <div className="flex flex-col items-start gap-3 w-full">
-              {/* Email input styled as the original */}
-              <div className="w-full bg-[#e9f1f0] rounded-xl overflow-hidden px-6 py-[18px]">
-                <Input
-                  className="border-0 bg-transparent p-0 h-auto shadow-none focus-visible:ring-0 [font-family:'Inter',Helvetica] font-normal text-gray-500 text-base tracking-[0] leading-normal placeholder:text-gray-500"
-                  placeholder="Your best email address"
-                  type="email"
-                  defaultValue={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-
-              {/* CTA Button */}
-              <Button
-                className="w-full h-auto bg-[#1f7064] hover:bg-[#185d53] rounded-xl py-4 [font-family:'Inter',Helvetica] font-bold text-white text-base text-center leading-6"
-                onClick={() => {}}
-              >
-                Secure My Spot
-              </Button>
+            {/* Email input */}
+            <div className="w-full bg-[#e9f1f0] rounded-xl overflow-hidden px-6 py-[18px]">
+              <Input
+                className="border-0 bg-transparent p-0 h-auto shadow-none focus-visible:ring-0 [font-family:'Inter',Helvetica] font-normal text-gray-500 text-base tracking-[0] leading-normal placeholder:text-gray-500"
+                placeholder="Your best email address"
+                type="email"
+                defaultValue={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
             </div>
+
+            {/* CTA Button */}
+            <Button
+              className="w-full h-auto bg-[#1f7064] hover:bg-[#185d53] rounded-xl py-4 [font-family:'Inter',Helvetica] font-bold text-white text-base text-center leading-6"
+              onClick={() => {}}
+            >
+              Secure My Spot
+            </Button>
 
             {/* Disclaimer text */}
             <div className="flex items-center justify-center w-full">

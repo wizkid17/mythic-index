@@ -64,34 +64,26 @@ const mythicIndexItems = [
 
 export const MythicIndexBenefitsSection = (): JSX.Element => {
   return (
-    <section className="flex w-full flex-col items-start px-4 py-20 bg-[#f6f8f7] border-t border-b border-[#d3e4e1]">
-      <div className="flex flex-col items-start gap-16 w-full">
+    <section className="flex w-full flex-col items-center px-8 py-24 bg-white border-t border-b border-[#d3e4e1]">
+      <div className="flex flex-col items-center gap-16 w-full max-w-screen-xl">
         {/* Header */}
-        <div className="flex flex-col items-start gap-4 w-full">
-          <div className="flex flex-col items-center w-full">
-            <h2 className="[font-family:'Inter',Helvetica] font-black text-slate-900 text-3xl text-center tracking-[0] leading-9 whitespace-nowrap">
-              Why Mythic Index?
-            </h2>
-          </div>
-          <div className="flex flex-col items-center w-full">
-            <p className="[font-family:'Inter',Helvetica] font-normal text-slate-500 text-base text-center tracking-[0] leading-6">
-              Experience the difference between guessing
-              <br />
-              and knowing.
-            </p>
-          </div>
+        <div className="flex flex-col items-center gap-4 w-full">
+          <h2 className="[font-family:'Inter',Helvetica] font-black text-slate-900 text-5xl text-center tracking-[-1px] leading-[1.15]">
+            Why Mythic Index?
+          </h2>
+          <p className="[font-family:'Inter',Helvetica] font-normal text-slate-500 text-lg text-center tracking-[0] leading-7">
+            Experience the difference between guessing and knowing.
+          </p>
         </div>
 
-        {/* Comparison Card */}
-        <div className="flex flex-col w-full rounded-3xl overflow-hidden border border-solid border-[#d3e4e1] shadow-[0px_4px_6px_-4px_#0000001a,0px_10px_15px_-3px_#0000001a] gap-px bg-[#d3e4e1]">
+        {/* Comparison Card – side by side on desktop */}
+        <div className="grid grid-cols-2 w-full rounded-3xl overflow-hidden border border-solid border-[#d3e4e1] shadow-[0px_4px_6px_-4px_#0000001a,0px_10px_15px_-3px_#0000001a] gap-px bg-[#d3e4e1]">
           {/* Fragmented Market Panel */}
           <Card className="rounded-none border-0 shadow-none bg-white">
-            <CardContent className="flex flex-col items-start gap-8 p-10">
-              <div className="flex flex-col items-start w-full">
-                <span className="[font-family:'Inter',Helvetica] font-bold text-slate-400 text-xl tracking-[2.00px] leading-7">
-                  FRAGMENTED MARKET
-                </span>
-              </div>
+            <CardContent className="flex flex-col items-start gap-10 p-12">
+              <span className="[font-family:'Inter',Helvetica] font-bold text-slate-400 text-xl tracking-[2.00px] leading-7">
+                FRAGMENTED MARKET
+              </span>
               <div className="flex flex-col items-start gap-6 w-full">
                 {fragmentedMarketItems.map((item, index) => (
                   <div
@@ -114,12 +106,10 @@ export const MythicIndexBenefitsSection = (): JSX.Element => {
 
           {/* Mythic Index Panel */}
           <Card className="rounded-none border-0 shadow-none bg-[#1f7064]">
-            <CardContent className="flex flex-col items-start gap-8 p-10">
-              <div className="flex flex-col items-start w-full opacity-80">
-                <span className="[font-family:'Inter',Helvetica] font-bold text-white text-xl tracking-[2.00px] leading-7">
-                  MYTHIC INDEX
-                </span>
-              </div>
+            <CardContent className="flex flex-col items-start gap-10 p-12">
+              <span className="[font-family:'Inter',Helvetica] font-bold text-white text-xl tracking-[2.00px] leading-7 opacity-80">
+                MYTHIC INDEX
+              </span>
               <div className="flex flex-col items-start gap-6 w-full">
                 {mythicIndexItems.map((item, index) => (
                   <div

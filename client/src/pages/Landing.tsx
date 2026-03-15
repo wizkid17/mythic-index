@@ -9,7 +9,7 @@ import { ProductFeaturesSection } from "./sections/ProductFeaturesSection";
 
 export const Landing = (): JSX.Element => {
   return (
-    <div className="bg-[#f6f8f7] w-full min-w-[390px] flex flex-col">
+    <div className="bg-[#f6f8f7] w-full flex flex-col">
       <NavigationHeaderSection />
       <FinancialIndexHeroSection />
       <MarketDataOverviewSection />
