@@ -8,10 +8,10 @@ const features = [
 
 export const ProductFeaturesSection = (): JSX.Element => {
   return (
-    <section className="flex flex-col items-center px-8 py-24 bg-[#f6f8f7] w-full">
+    <section className="flex flex-col items-center px-4 md:px-8 py-20 md:py-24 bg-[#f6f8f7] w-full">
       <div className="w-full max-w-screen-xl">
         {/* Outer dark rounded card container */}
-        <div className="relative flex items-center p-12 w-full rounded-[40px] overflow-hidden gap-16">
+        <div className="relative flex flex-col md:flex-row items-center p-8 md:p-12 w-full rounded-[40px] overflow-hidden gap-10 md:gap-16">
           {/* Green glow background effect */}
           <div className="absolute w-1/2 h-full top-0 right-0 bg-[#1f70641a] blur-[80px] pointer-events-none" />
 
@@ -21,7 +21,7 @@ export const ProductFeaturesSection = (): JSX.Element => {
           {/* Left: Text content */}
           <div className="relative z-10 flex flex-col items-start gap-8 flex-1 min-w-0">
             {/* Heading */}
-            <h2 className="[font-family:'Inter',Helvetica] font-normal text-transparent text-5xl tracking-[-1px] leading-[1.15] w-full">
+            <h2 className="[font-family:'Inter',Helvetica] font-normal text-transparent text-3xl md:text-5xl tracking-[0] md:tracking-[-1px] leading-[1.2] w-full">
               <span className="font-black text-white">
                 Master the MTG
                 <br />
@@ -32,7 +32,7 @@ export const ProductFeaturesSection = (): JSX.Element => {
             </h2>
 
             {/* Description */}
-            <p className="[font-family:'Inter',Helvetica] font-normal text-slate-400 text-lg tracking-[0] leading-[1.65] max-w-md">
+            <p className="[font-family:'Inter',Helvetica] font-normal text-slate-400 text-base md:text-lg tracking-[0] leading-[1.65] max-w-md">
               Gain access to the same data sets used by professional vendors and
               high-end collectors. Our dashboard is designed for clarity and
               speed.

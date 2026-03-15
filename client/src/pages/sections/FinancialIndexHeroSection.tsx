@@ -41,10 +41,10 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
   };
 
   return (
-    <div className="flex w-full items-center bg-[#f6f8f7] pt-4 pb-20 px-8">
-      <div className="flex w-full max-w-screen-xl mx-auto items-center gap-16">
+    <div className="flex w-full items-center bg-[#f6f8f7] pt-4 pb-20 px-4 md:px-8">
+      <div className="flex flex-col md:flex-row w-full max-w-screen-xl mx-auto items-center gap-12 md:gap-16">
         {/* Left column: text + signup */}
-        <div className="flex flex-col flex-1 gap-8 min-w-0">
+        <div className="flex flex-col flex-1 gap-8 min-w-0 w-full">
           {/* Badge + Heading grouped with 16px gap */}
           <div className="flex flex-col gap-4">
             {/* Badge / waitlist pill */}
@@ -62,7 +62,7 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
 
             {/* Heading and description */}
             <div className="flex flex-col gap-5">
-              <div className="[font-family:'Inter',Helvetica] font-normal text-transparent text-5xl tracking-[-1.20px] leading-[1.1]">
+              <div className="[font-family:'Inter',Helvetica] font-normal text-transparent text-4xl md:text-5xl tracking-[-0.90px] md:tracking-[-1.20px] leading-[1.1]">
                 <span className="font-black text-slate-900">
                   The Financial Index
                   <br />
@@ -71,7 +71,7 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
                 <span className="font-black text-[#1f7064]">Trading Cards</span>
               </div>
 
-              <p className="[font-family:'Inter',Helvetica] font-normal text-slate-600 text-xl tracking-[0] leading-[1.65] max-w-lg">
+              <p className="[font-family:'Inter',Helvetica] font-normal text-slate-600 text-lg md:text-xl tracking-[0] leading-[1.65] max-w-lg">
                 Track real-time prices and analyze sealed investments with
                 investor-grade precision. Professional analytics for the modern
                 Magic: The Gathering collector.
@@ -80,7 +80,7 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
           </div>
 
           {/* Signup card */}
-          <Card className="w-full max-w-md bg-white rounded-2xl border border-solid border-[#d3e4e1] shadow-[0px_8px_10px_-6px_#0000001a,0px_20px_25px_-5px_#0000001a]">
+          <Card className="w-full md:max-w-md bg-white rounded-2xl border border-solid border-[#d3e4e1] shadow-[0px_8px_10px_-6px_#0000001a,0px_20px_25px_-5px_#0000001a]">
             <CardContent className="p-3">
               {status === "success" ? (
                 <div className="flex flex-col items-center gap-3 py-6 px-4 text-center">
@@ -194,8 +194,8 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
           </Card>
         </div>
 
-        {/* Right column: chart */}
-        <div className="flex-1 min-w-0">
+        {/* Right column: chart (full width on mobile, side-by-side on desktop) */}
+        <div className="w-full md:flex-1 md:min-w-0">
           <img
             className="w-full h-auto"
             alt="Financial chart"

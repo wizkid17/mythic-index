@@ -38,15 +38,15 @@ const featureCards = [
 
 export const CoreFeaturesSection = (): JSX.Element => {
   return (
-    <section className="flex flex-col w-full items-center px-8 py-24 bg-[#f6f8f7]">
+    <section className="flex flex-col w-full items-center px-4 md:px-8 py-20 md:py-24 bg-[#f6f8f7]">
       <div className="flex flex-col max-w-screen-xl w-full items-start gap-12">
         {/* Header */}
-        <div className="flex items-end justify-between w-full gap-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between w-full gap-4 md:gap-8">
           <div className="flex flex-col items-start gap-4 max-w-xl">
-            <h2 className="font-black text-slate-900 text-5xl tracking-[-1px] leading-[1.15] [font-family:'Inter',Helvetica]">
+            <h2 className="font-black text-slate-900 text-3xl md:text-5xl tracking-[0] md:tracking-[-1px] leading-9 md:leading-[1.15] [font-family:'Inter',Helvetica]">
               Core Platform Features
             </h2>
-            <p className="font-normal text-slate-600 text-lg tracking-[0] leading-7 [font-family:'Inter',Helvetica]">
+            <p className="font-normal text-slate-600 text-base md:text-lg tracking-[0] leading-6 md:leading-7 [font-family:'Inter',Helvetica]">
               Advanced analytics modules built for high-net-worth collectors
               and market makers.
             </p>
@@ -58,8 +58,8 @@ export const CoreFeaturesSection = (): JSX.Element => {
           />
         </div>
 
-        {/* Feature Cards Grid – 2 columns */}
-        <div className="grid grid-cols-2 w-full gap-8">
+        {/* Feature Cards Grid – 1 col on mobile, 2 col on desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-2 w-full gap-6 md:gap-8">
           {featureCards.map((feature, index) => (
             <Card
               key={index}

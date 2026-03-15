@@ -25,22 +25,24 @@ const featureCards = [
 
 export const MarketDataOverviewSection = (): JSX.Element => {
   return (
-    <section className="flex flex-col w-full items-center px-8 py-24 bg-white">
-      <div className="flex flex-col max-w-screen-xl w-full items-start gap-16">
+    <section className="flex flex-col w-full items-center px-4 md:px-8 py-20 md:py-24 bg-white">
+      <div className="flex flex-col max-w-screen-xl w-full items-start gap-12 md:gap-16">
         {/* Header text block */}
         <div className="flex flex-col items-center gap-4 w-full">
-          <h2 className="font-black text-slate-900 text-5xl text-center tracking-[-1px] leading-[1.15] [font-family:'Inter',Helvetica]">
-            Where Collectibles Meet Market Data
+          <h2 className="font-black text-slate-900 text-3xl md:text-5xl text-center tracking-[0] md:tracking-[-1px] leading-9 md:leading-[1.15] [font-family:'Inter',Helvetica]">
+            Where Collectibles
+            <br className="md:hidden" />
+            {" "}Meet Market Data
           </h2>
 
-          <p className="font-normal text-slate-600 text-lg text-center tracking-[0] leading-7 [font-family:'Inter',Helvetica] max-w-2xl">
+          <p className="font-normal text-slate-600 text-base md:text-lg text-center tracking-[0] leading-6 md:leading-7 [font-family:'Inter',Helvetica] max-w-2xl">
             Comprehensive tools designed for the modern Magic: The Gathering
             investor, institutional-grade data for personal collections.
           </p>
         </div>
 
-        {/* 4-column Feature Cards Grid */}
-        <div className="grid grid-cols-4 w-full gap-6">
+        {/* Feature Cards Grid: 2-col on mobile, 4-col on desktop */}
+        <div className="grid grid-cols-2 md:grid-cols-4 w-full gap-4 md:gap-6">
           {featureCards.map((card, index) => (
             <Card
               key={index}

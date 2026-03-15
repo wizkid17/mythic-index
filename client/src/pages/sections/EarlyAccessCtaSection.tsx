@@ -7,15 +7,17 @@ export const EarlyAccessCtaSection = (): JSX.Element => {
   const [email, setEmail] = useState("");
 
   return (
-    <section className="flex w-full flex-col items-center px-8 py-24 bg-[#e9f1f0]">
-      <div className="flex flex-col items-center gap-12 w-full max-w-2xl">
+    <section className="flex w-full flex-col items-center px-4 md:px-8 py-20 md:py-24 bg-[#e9f1f0]">
+      <div className="flex flex-col items-center gap-10 md:gap-12 w-full max-w-2xl">
         {/* Heading block */}
-        <div className="flex flex-col items-center gap-5 w-full">
-          <h1 className="[font-family:'Inter',Helvetica] font-black text-slate-900 text-5xl text-center tracking-[-1px] leading-[1.15]">
-            Be first to access Mythic Index
+        <div className="flex flex-col items-center gap-4 md:gap-5 w-full">
+          <h1 className="[font-family:'Inter',Helvetica] font-black text-slate-900 text-4xl md:text-5xl text-center tracking-[0] md:tracking-[-1px] leading-10 md:leading-[1.15]">
+            Be first to access
+            <br />
+            Mythic Index
           </h1>
 
-          <p className="[font-family:'Inter',Helvetica] font-normal text-slate-600 text-xl text-center tracking-[0] leading-7">
+          <p className="[font-family:'Inter',Helvetica] font-normal text-slate-600 text-lg md:text-xl text-center tracking-[0] leading-7">
             Join the elite collectors waiting for the future of collectible
             finance.
           </p>

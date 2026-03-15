@@ -1,9 +1,9 @@
 export const NewsletterSubscriptionSection = (): JSX.Element => {
   return (
-    <footer className="flex flex-col w-full items-center pt-20 pb-10 px-8 bg-white border-t border-[#d3e4e1]">
+    <footer className="flex flex-col w-full items-center pt-20 pb-10 px-4 md:px-8 bg-white border-t border-[#d3e4e1]">
       <div className="flex flex-col items-start gap-16 w-full max-w-screen-xl">
         {/* Top section: logo + nav columns */}
-        <div className="flex items-start justify-between w-full gap-12">
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between w-full gap-10 md:gap-12">
           {/* Brand column */}
           <div className="flex flex-col items-start gap-5 max-w-xs">
             <div className="flex items-center gap-2">
@@ -24,7 +24,7 @@ export const NewsletterSubscriptionSection = (): JSX.Element => {
           </div>
 
           {/* Navigation columns */}
-          <div className="flex gap-16">
+          <div className="flex flex-wrap gap-10 md:gap-16">
             {[
               { title: "Product", links: ["Features", "Analytics", "Pricing", "Roadmap"] },
               { title: "Company", links: ["About", "Blog", "Careers", "Contact"] },
