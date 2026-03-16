@@ -1,12 +1,13 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { translations, type Lang } from "@/lib/translations";
 
-// Feature bullet points data
-const features = [
-  { label: "Real-time alerts for market swings" },
-  { label: "Multi-currency support for global trading" },
-];
+interface Props {
+  lang?: Lang;
+}
 
-export const ProductFeaturesSection = (): JSX.Element => {
+export const ProductFeaturesSection = ({ lang = "en" }: Props): JSX.Element => {
+  const t = translations[lang].product;
+
   return (
     <section className="flex flex-col items-center px-4 md:px-8 py-20 md:py-24 bg-[#f6f8f7] w-full">
       <div className="w-full max-w-screen-xl">
@@ -23,30 +24,29 @@ export const ProductFeaturesSection = (): JSX.Element => {
             {/* Heading */}
             <h2 className="[font-family:'Inter',Helvetica] font-normal text-transparent text-3xl md:text-5xl tracking-[0] md:tracking-[-1px] leading-[1.2] w-full">
               <span className="font-black text-white">
-                Master the MTG
-                <br />
+                {t.headingWhite.split("\n").map((line, i, arr) => (
+                  i < arr.length - 1 ? <span key={i}>{line}<br /></span> : <span key={i}>{line}</span>
+                ))}
               </span>
               <span className="font-black text-[#1f7064]">
-                Financial Landscape
+                {t.headingGreen}
               </span>
             </h2>
 
             {/* Description */}
             <p className="[font-family:'Inter',Helvetica] font-normal text-slate-400 text-base md:text-lg tracking-[0] leading-[1.65] max-w-md">
-              Gain access to the same data sets used by professional vendors and
-              high-end collectors. Our dashboard is designed for clarity and
-              speed.
+              {t.description}
             </p>
 
             {/* Feature bullet points */}
             <div className="flex flex-col items-start gap-4 w-full">
-              {features.map((feature, index) => (
+              {t.features.map((label, index) => (
                 <div key={index} className="flex items-center gap-3 w-full">
                   <div className="flex-shrink-0 flex w-6 h-6 items-center justify-center bg-[#1f706433] rounded-full">
                     <div className="w-2 h-2 bg-[#1f7064] rounded-full" />
                   </div>
                   <span className="[font-family:'Inter',Helvetica] font-medium text-white text-base tracking-[0] leading-6">
-                    {feature.label}
+                    {label}
                   </span>
                 </div>
               ))}

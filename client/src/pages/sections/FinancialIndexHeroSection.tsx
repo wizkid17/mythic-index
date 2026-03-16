@@ -2,8 +2,14 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { translations, type Lang } from "@/lib/translations";
 
-export const FinancialIndexHeroSection = (): JSX.Element => {
+interface Props {
+  lang?: Lang;
+}
+
+export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element => {
+  const t = translations[lang].hero;
   const [form, setForm] = useState({ firstName: "", lastName: "", country: "", email: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -15,7 +21,7 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
   const handleSubmit = async () => {
     if (!form.firstName || !form.lastName || !form.country || !form.email) {
       setStatus("error");
-      setMessage("Please fill in all fields.");
+      setMessage(t.errorEmpty);
       return;
     }
     setStatus("loading");
@@ -28,15 +34,15 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
       const data = await res.json();
       if (res.ok) {
         setStatus("success");
-        setMessage("You're on the list! We'll be in touch.");
+        setMessage(t.successMsg);
         setForm({ firstName: "", lastName: "", country: "", email: "" });
       } else {
         setStatus("error");
-        setMessage(data.message ?? "Something went wrong.");
+        setMessage(data.message ?? t.errorNetwork);
       }
     } catch {
       setStatus("error");
-      setMessage("Network error. Please try again.");
+      setMessage(t.errorNetwork);
     }
   };
 
@@ -55,7 +61,7 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
                   <div className="relative w-2 h-2 bg-[#1f7064] rounded-full" />
                 </div>
                 <div className="font-bold text-[#1f7064] text-xs tracking-[0.60px] leading-4 [font-family:'Inter',Helvetica]">
-                  JOIN 2,300+ INVESTORS ALREADY ON THE WAITLIST
+                  {t.badge}
                 </div>
               </div>
             </div>
@@ -64,17 +70,15 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
             <div className="flex flex-col gap-5">
               <div className="[font-family:'Inter',Helvetica] font-normal text-transparent text-4xl md:text-5xl tracking-[-0.90px] md:tracking-[-1.20px] leading-[1.1]">
                 <span className="font-black text-slate-900">
-                  The Financial Index
-                  <br />
-                  for{" "}
+                  {t.headingBlack.split("\n").map((line, i, arr) => (
+                    i < arr.length - 1 ? <span key={i}>{line}<br /></span> : <span key={i}>{line}</span>
+                  ))}
                 </span>
-                <span className="font-black text-[#1f7064]">Trading Cards</span>
+                <span className="font-black text-[#1f7064]">{t.headingGreen}</span>
               </div>
 
               <p className="[font-family:'Inter',Helvetica] font-normal text-slate-600 text-lg md:text-xl tracking-[0] leading-[1.65] max-w-lg">
-                Track real-time prices and analyze sealed investments with
-                investor-grade precision. Professional analytics for the modern
-                Magic: The Gathering collector.
+                {t.description}
               </p>
             </div>
           </div>
@@ -107,7 +111,7 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
                           value={form.firstName}
                           onChange={handleChange}
                           className="pl-10 pr-4 pt-[13px] pb-3.5 bg-[#e9f1f0] border-none rounded-xl text-gray-500 text-sm [font-family:'Inter',Helvetica] font-normal leading-normal focus-visible:ring-0 focus-visible:ring-offset-0 h-auto placeholder:text-gray-500"
-                          placeholder="First name"
+                          placeholder={t.firstName}
                         />
                       </div>
                     </div>
@@ -123,7 +127,7 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
                           value={form.lastName}
                           onChange={handleChange}
                           className="pl-10 pr-4 pt-[13px] pb-3.5 bg-[#e9f1f0] border-none rounded-xl text-gray-500 text-sm [font-family:'Inter',Helvetica] font-normal leading-normal focus-visible:ring-0 focus-visible:ring-offset-0 h-auto placeholder:text-gray-500"
-                          placeholder="Last name"
+                          placeholder={t.lastName}
                         />
                       </div>
                     </div>
@@ -142,7 +146,7 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
                         value={form.country}
                         onChange={handleChange}
                         className="pl-10 pr-4 pt-[13px] pb-3.5 bg-[#e9f1f0] border-none rounded-xl text-gray-500 text-sm [font-family:'Inter',Helvetica] font-normal leading-normal focus-visible:ring-0 focus-visible:ring-offset-0 h-auto placeholder:text-gray-500"
-                        placeholder="Country"
+                        placeholder={t.country}
                       />
                     </div>
                   </div>
@@ -160,7 +164,7 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
                         value={form.email}
                         onChange={handleChange}
                         className="pl-10 pr-4 pt-[13px] pb-3.5 bg-[#e9f1f0] border-none rounded-xl text-gray-500 text-sm [font-family:'Inter',Helvetica] font-normal leading-normal focus-visible:ring-0 focus-visible:ring-offset-0 h-auto placeholder:text-gray-500"
-                        placeholder="Enter your email"
+                        placeholder={t.email}
                         type="email"
                       />
                     </div>
@@ -178,7 +182,7 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
                     className="flex justify-center items-center gap-2 w-full bg-[#1f7064] hover:bg-[#185d52] rounded-xl py-4 h-auto disabled:opacity-70"
                   >
                     <span className="font-bold text-white text-base text-center tracking-[0] leading-6 whitespace-nowrap [font-family:'Inter',Helvetica]">
-                      {status === "loading" ? "Joining..." : "Join Early Access"}
+                      {status === "loading" ? t.joiningBtn : t.joinBtn}
                     </span>
                     {status !== "loading" && (
                       <img
@@ -194,7 +198,7 @@ export const FinancialIndexHeroSection = (): JSX.Element => {
           </Card>
         </div>
 
-        {/* Right column: chart (full width on mobile, side-by-side on desktop) */}
+        {/* Right column: chart */}
         <div className="w-full md:flex-1 md:min-w-0">
           <img
             className="w-full h-auto"
