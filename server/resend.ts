@@ -70,7 +70,7 @@ export async function sendWaitlistWelcomeEmail(opts: {
       ? `${baseUrl}/api/track/open?id=${encodeURIComponent(entryId)}&lang=${lang}`
       : undefined;
 
-  const html = buildWaitlistEmail(firstName, lang, pixelUrl);
+  const html = buildWaitlistEmail(firstName, lang, pixelUrl, baseUrl ?? undefined);
 
   try {
     const { client, fromEmail } = await getUncachableResendClient();
