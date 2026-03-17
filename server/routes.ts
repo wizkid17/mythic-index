@@ -3,7 +3,11 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertWaitlistSchema } from "@shared/schema";
 import { ZodError } from "zod";
+import { z } from "zod";
 import { sendWaitlistWelcomeEmail } from "./resend";
+import type { Lang } from "./emailContent";
+
+const SUPPORTED_LANGS: Lang[] = ["en", "es"];
 
 export async function registerRoutes(
   httpServer: Server,
@@ -14,12 +18,18 @@ export async function registerRoutes(
   app.post("/api/waitlist", async (req, res) => {
     try {
       const data = insertWaitlistSchema.parse(req.body);
+
+      // Extract optional lang — defaults to "en", validated against known langs
+      const rawLang = req.body?.lang;
+      const lang: Lang = SUPPORTED_LANGS.includes(rawLang) ? rawLang : "en";
+
       const entry = await storage.createWaitlistEntry(data);
 
       // Fire-and-forget welcome email — don't block the response
       sendWaitlistWelcomeEmail({
         toEmail: data.email,
         firstName: data.firstName,
+        lang,
       }).catch((err) => console.error("[email] welcome send failed:", err));
 
       res.status(201).json({ success: true, entry });

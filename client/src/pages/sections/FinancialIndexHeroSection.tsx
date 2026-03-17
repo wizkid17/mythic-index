@@ -29,7 +29,7 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, lang }),
       });
       const data = await res.json();
       if (res.ok) {
