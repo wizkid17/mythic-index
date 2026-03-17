@@ -102,7 +102,8 @@ export const translations = {
         "Join the elite collectors waiting for the future of collectible finance.",
       emailPlaceholder: "Your best email address",
       cta: "Secure My Spot",
-      disclaimer: "Join 2,300+ others. No spam, just market alpha.",
+      disclaimerPrefix: "Join ",
+      disclaimerSuffix: "+ others. No spam, just market alpha.",
     },
     footer: {
       tagline:
@@ -223,8 +224,8 @@ export const translations = {
         "Únete a los coleccionistas de élite que esperan el futuro de las finanzas de coleccionables.",
       emailPlaceholder: "Tu mejor dirección de email",
       cta: "Reservar Mi Lugar",
-      disclaimer:
-        "Únete a más de 2.300 personas. Sin spam, solo alfa de mercado.",
+      disclaimerPrefix: "Únete a más de ",
+      disclaimerSuffix: " personas. Sin spam, solo alfa de mercado.",
     },
     footer: {
       tagline:

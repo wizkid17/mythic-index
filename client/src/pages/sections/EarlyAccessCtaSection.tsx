@@ -1,9 +1,33 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { translations, type Lang } from "@/lib/translations";
 import { Analytics } from "@/lib/analytics";
+
+const BASE_COUNT = 1950;
+const ANIMATION_DURATION = 1800;
+
+function useCountUp(target: number) {
+  const [display, setDisplay] = useState(BASE_COUNT);
+  const rafRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (target === 0) return;
+    const start = Date.now();
+    const from = BASE_COUNT;
+    const step = () => {
+      const elapsed = Date.now() - start;
+      const progress = Math.min(elapsed / ANIMATION_DURATION, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.floor(from + eased * (target - from)));
+      if (progress < 1) { rafRef.current = requestAnimationFrame(step); }
+    };
+    rafRef.current = requestAnimationFrame(step);
+    return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); };
+  }, [target]);
+  return display;
+}
 
 interface Props {
   lang?: Lang;
@@ -12,6 +36,14 @@ interface Props {
 export const EarlyAccessCtaSection = ({ lang = "en" }: Props): JSX.Element => {
   const t = translations[lang].earlyAccess;
   const hero = translations[lang].hero;
+
+  const { data: countData } = useQuery<{ count: number }>({
+    queryKey: ["/api/waitlist/count"],
+    staleTime: 60_000,
+  });
+  const total = BASE_COUNT + (countData?.count ?? 0);
+  const animatedCount = useCountUp(total);
+  const formattedCount = animatedCount.toLocaleString(lang === "es" ? "es-ES" : "en-US");
 
   const [form, setForm] = useState({ firstName: "", lastName: "", country: "", email: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -201,10 +233,12 @@ export const EarlyAccessCtaSection = ({ lang = "en" }: Props): JSX.Element => {
                   )}
                 </Button>
 
-                {/* Disclaimer */}
+                {/* Disclaimer with live counter */}
                 <div className="flex items-center justify-center w-full pb-1">
                   <p className="[font-family:'Inter',Helvetica] font-normal text-slate-400 text-xs text-center tracking-[0] leading-4">
-                    {t.disclaimer}
+                    {t.disclaimerPrefix}
+                    <span className="tabular-nums">{formattedCount}</span>
+                    {t.disclaimerSuffix}
                   </p>
                 </div>
               </div>
