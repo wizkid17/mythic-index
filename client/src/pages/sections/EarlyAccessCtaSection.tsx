@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -36,6 +37,7 @@ interface Props {
 export const EarlyAccessCtaSection = ({ lang = "en" }: Props): JSX.Element => {
   const t = translations[lang].earlyAccess;
   const hero = translations[lang].hero;
+  const [, setLocation] = useLocation();
 
   const { data: countData } = useQuery<{ count: number }>({
     queryKey: ["/api/waitlist/count"],
@@ -83,10 +85,8 @@ export const EarlyAccessCtaSection = ({ lang = "en" }: Props): JSX.Element => {
       });
       const data = await res.json();
       if (res.ok) {
-        setStatus("success");
-        setMessage(hero.successMsg);
-        setForm({ firstName: "", lastName: "", country: "", email: "" });
         Analytics.submitSuccess(lang);
+        setLocation(lang === "en" ? "/thank-you" : "/es/thank-you");
       } else {
         setStatus("error");
         setMessage(data.message ?? hero.errorNetwork);

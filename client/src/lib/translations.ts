@@ -105,6 +105,17 @@ export const translations = {
       disclaimerPrefix: "Join ",
       disclaimerSuffix: "+ others. No spam, just market alpha.",
     },
+    thankYou: {
+      title: "You're on the list!",
+      subtitle: "We'll send you an email as soon as Mythic Index is ready for early access.",
+      step1Title: "Check your inbox",
+      step1Desc: "Look for a confirmation email from Mythic Index.",
+      step2Title: "Stay tuned",
+      step2Desc: "We'll notify you the moment early access opens.",
+      step3Title: "Spread the word",
+      step3Desc: "Share Mythic Index with fellow collectors and investors.",
+      backHome: "Back to Homepage",
+    },
     footer: {
       tagline:
         "The ultimate financial intelligence platform for Magic: The Gathering and collectible trading cards. Built by investors, for investors.",
@@ -226,6 +237,17 @@ export const translations = {
       cta: "Reservar Mi Lugar",
       disclaimerPrefix: "Únete a más de ",
       disclaimerSuffix: " personas. Sin spam, solo alfa de mercado.",
+    },
+    thankYou: {
+      title: "¡Estás en la lista!",
+      subtitle: "Te enviaremos un email en cuanto Mythic Index esté listo para el acceso anticipado.",
+      step1Title: "Revisa tu bandeja de entrada",
+      step1Desc: "Busca un email de confirmación de Mythic Index.",
+      step2Title: "Mantente atento",
+      step2Desc: "Te avisaremos en el momento en que se abra el acceso anticipado.",
+      step3Title: "Corre la voz",
+      step3Desc: "Comparte Mythic Index con otros coleccionistas e inversores.",
+      backHome: "Volver al inicio",
     },
     footer: {
       tagline:

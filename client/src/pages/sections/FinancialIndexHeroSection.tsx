@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -42,6 +43,7 @@ interface Props {
 
 export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element => {
   const t = translations[lang].hero;
+  const [, setLocation] = useLocation();
   const [form, setForm] = useState({ firstName: "", lastName: "", country: "", email: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -88,10 +90,8 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
       });
       const data = await res.json();
       if (res.ok) {
-        setStatus("success");
-        setMessage(t.successMsg);
-        setForm({ firstName: "", lastName: "", country: "", email: "" });
         Analytics.submitSuccess(lang);
+        setLocation(lang === "en" ? "/thank-you" : "/es/thank-you");
       } else {
         setStatus("error");
         setMessage(data.message ?? t.errorNetwork);

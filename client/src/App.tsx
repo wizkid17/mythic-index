@@ -7,12 +7,15 @@ import NotFound from "@/pages/not-found";
 
 import { Landing } from "@/pages/Landing";
 import { LandingES } from "@/pages/LandingES";
+import { ThankYou } from "@/pages/ThankYou";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Landing} />
       <Route path="/es" component={LandingES} />
+      <Route path="/thank-you" component={() => <ThankYou lang="en" />} />
+      <Route path="/es/thank-you" component={() => <ThankYou lang="es" />} />
       {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>
