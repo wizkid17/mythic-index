@@ -7,6 +7,12 @@ import { z } from "zod";
 import { sendWaitlistWelcomeEmail } from "./resend";
 import type { Lang } from "./emailContent";
 
+// Minimal 1×1 transparent GIF (35 bytes)
+const TRACKING_PIXEL = Buffer.from(
+  "47494638396101000100800000ffffff00000021f90400000000002c00000000010001000002024401003b",
+  "hex"
+);
+
 const SUPPORTED_LANGS: Lang[] = ["en", "es"];
 
 export async function registerRoutes(
@@ -30,6 +36,7 @@ export async function registerRoutes(
         toEmail: data.email,
         firstName: data.firstName,
         lang,
+        entryId: entry.id,
       }).catch((err) => console.error("[email] welcome send failed:", err));
 
       res.status(201).json({ success: true, entry });
@@ -43,6 +50,53 @@ export async function registerRoutes(
       }
       console.error(err);
       res.status(500).json({ success: false, message: "Server error" });
+    }
+  });
+
+  // GET /api/track/open – email open tracking pixel
+  // Returns a 1×1 transparent GIF and sends a GA4 Measurement Protocol hit
+  app.get("/api/track/open", async (req, res) => {
+    // Return the pixel immediately — never block on downstream tracking
+    res.setHeader("Content-Type", "image/gif");
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, private");
+    res.setHeader("Pragma", "no-cache");
+    res.setHeader("Expires", "0");
+    res.end(TRACKING_PIXEL);
+
+    // GA4 Measurement Protocol — fires if GA_API_SECRET is configured
+    const apiSecret = process.env.GA_API_SECRET;
+    const measurementId = "G-WCH6823SJE";
+    const entryId = (req.query.id as string) ?? "unknown";
+    const lang = (req.query.lang as string) ?? "en";
+
+    if (apiSecret) {
+      try {
+        await fetch(
+          `https://www.google-analytics.com/mp/collect?measurement_id=${measurementId}&api_secret=${apiSecret}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              client_id: entryId, // use waitlist ID as stable pseudonymous client ID
+              events: [
+                {
+                  name: "email_open",
+                  params: {
+                    entry_id: entryId,
+                    lang,
+                    engagement_time_msec: "1",
+                  },
+                },
+              ],
+            }),
+          }
+        );
+        console.log(`[GA4 MP] email_open tracked for entry ${entryId} (${lang})`);
+      } catch (err) {
+        console.error("[GA4 MP] email_open tracking failed:", err);
+      }
+    } else {
+      console.log(`[track] email_open: entry=${entryId} lang=${lang} (GA_API_SECRET not set — set it to forward to GA4)`);
     }
   });
 

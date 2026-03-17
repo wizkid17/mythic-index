@@ -1,6 +1,10 @@
 import { emailContent, type Lang } from "./emailContent";
 
-export function buildWaitlistEmail(firstName: string, lang: Lang = "en"): string {
+export function buildWaitlistEmail(
+  firstName: string,
+  lang: Lang = "en",
+  trackingPixelUrl?: string
+): string {
   const t = emailContent[lang] ?? emailContent.en;
 
   return `<!DOCTYPE html>
@@ -165,6 +169,10 @@ export function buildWaitlistEmail(firstName: string, lang: Lang = "en"): string
       </td>
     </tr>
   </table>
+  ${trackingPixelUrl
+    ? `<!-- Email open tracking pixel -->
+  <img src="${trackingPixelUrl}" width="1" height="1" border="0" alt="" style="display:block;width:1px;height:1px;border:0;" />`
+    : ""}
 </body>
 </html>`;
 }

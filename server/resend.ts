@@ -54,10 +54,23 @@ export async function sendWaitlistWelcomeEmail(opts: {
   toEmail: string;
   firstName: string;
   lang?: Lang;
+  entryId?: string;
 }) {
-  const { toEmail, firstName, lang = "en" } = opts;
+  const { toEmail, firstName, lang = "en", entryId } = opts;
   const subject = emailContent[lang]?.subject ?? emailContent.en.subject;
-  const html = buildWaitlistEmail(firstName, lang);
+
+  // Build tracking pixel URL — works in production when APP_URL is set
+  // In Replit dev the REPLIT_DEV_DOMAIN env var provides the current domain
+  const baseUrl =
+    process.env.APP_URL ||
+    (process.env.REPLIT_DEV_DOMAIN ? `https://${process.env.REPLIT_DEV_DOMAIN}` : null);
+
+  const pixelUrl =
+    baseUrl && entryId
+      ? `${baseUrl}/api/track/open?id=${encodeURIComponent(entryId)}&lang=${lang}`
+      : undefined;
+
+  const html = buildWaitlistEmail(firstName, lang, pixelUrl);
 
   try {
     const { client, fromEmail } = await getUncachableResendClient();

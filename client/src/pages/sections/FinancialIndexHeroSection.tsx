@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { translations, type Lang } from "@/lib/translations";
+import { Analytics } from "@/lib/analytics";
 
 interface Props {
   lang?: Lang;
@@ -18,10 +19,26 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
+  // Fire an analytics event when the user leaves a field with a non-empty value
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    if (!e.target.value.trim()) return;
+    const field = e.target.name as keyof typeof form;
+    const eventMap: Record<keyof typeof form, () => void> = {
+      firstName: () => Analytics.firstNameFilled(lang),
+      lastName:  () => Analytics.lastNameFilled(lang),
+      country:   () => Analytics.countryFilled(lang),
+      email:     () => Analytics.emailFilled(lang),
+    };
+    eventMap[field]?.();
+  };
+
   const handleSubmit = async () => {
+    Analytics.submitClicked(lang);
+
     if (!form.firstName || !form.lastName || !form.country || !form.email) {
       setStatus("error");
       setMessage(t.errorEmpty);
+      Analytics.submitError(lang, "validation_empty");
       return;
     }
     setStatus("loading");
@@ -36,13 +53,16 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
         setStatus("success");
         setMessage(t.successMsg);
         setForm({ firstName: "", lastName: "", country: "", email: "" });
+        Analytics.submitSuccess(lang);
       } else {
         setStatus("error");
         setMessage(data.message ?? t.errorNetwork);
+        Analytics.submitError(lang, data.message ?? "server_error");
       }
     } catch {
       setStatus("error");
       setMessage(t.errorNetwork);
+      Analytics.submitError(lang, "network_error");
     }
   };
 
@@ -107,9 +127,11 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
                           src="/figmaAssets/container-8.svg"
                         />
                         <Input
+                          data-testid="input-first-name"
                           name="firstName"
                           value={form.firstName}
                           onChange={handleChange}
+                          onBlur={handleBlur}
                           className="pl-10 pr-4 pt-[13px] pb-3.5 bg-[#e9f1f0] border-none rounded-xl text-gray-500 text-sm [font-family:'Inter',Helvetica] font-normal leading-normal focus-visible:ring-0 focus-visible:ring-offset-0 h-auto placeholder:text-gray-500"
                           placeholder={t.firstName}
                         />
@@ -123,9 +145,11 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
                           src="/figmaAssets/container-8.svg"
                         />
                         <Input
+                          data-testid="input-last-name"
                           name="lastName"
                           value={form.lastName}
                           onChange={handleChange}
+                          onBlur={handleBlur}
                           className="pl-10 pr-4 pt-[13px] pb-3.5 bg-[#e9f1f0] border-none rounded-xl text-gray-500 text-sm [font-family:'Inter',Helvetica] font-normal leading-normal focus-visible:ring-0 focus-visible:ring-offset-0 h-auto placeholder:text-gray-500"
                           placeholder={t.lastName}
                         />
@@ -142,9 +166,11 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
                         src="/figmaAssets/container-3.svg"
                       />
                       <Input
+                        data-testid="input-country"
                         name="country"
                         value={form.country}
                         onChange={handleChange}
+                        onBlur={handleBlur}
                         className="pl-10 pr-4 pt-[13px] pb-3.5 bg-[#e9f1f0] border-none rounded-xl text-gray-500 text-sm [font-family:'Inter',Helvetica] font-normal leading-normal focus-visible:ring-0 focus-visible:ring-offset-0 h-auto placeholder:text-gray-500"
                         placeholder={t.country}
                       />
@@ -160,9 +186,11 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
                         src="/figmaAssets/container-6.svg"
                       />
                       <Input
+                        data-testid="input-email"
                         name="email"
                         value={form.email}
                         onChange={handleChange}
+                        onBlur={handleBlur}
                         className="pl-10 pr-4 pt-[13px] pb-3.5 bg-[#e9f1f0] border-none rounded-xl text-gray-500 text-sm [font-family:'Inter',Helvetica] font-normal leading-normal focus-visible:ring-0 focus-visible:ring-offset-0 h-auto placeholder:text-gray-500"
                         placeholder={t.email}
                         type="email"
@@ -177,6 +205,7 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
 
                   {/* Submit button */}
                   <Button
+                    data-testid="button-join-waitlist"
                     onClick={handleSubmit}
                     disabled={status === "loading"}
                     className="flex justify-center items-center gap-2 w-full bg-[#1f7064] hover:bg-[#185d52] rounded-xl py-4 h-auto disabled:opacity-70"
