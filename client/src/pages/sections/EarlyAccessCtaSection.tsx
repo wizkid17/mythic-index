@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { translations, type Lang } from "@/lib/translations";
+import { Analytics } from "@/lib/analytics";
 
 interface Props {
   lang?: Lang;
@@ -10,52 +11,204 @@ interface Props {
 
 export const EarlyAccessCtaSection = ({ lang = "en" }: Props): JSX.Element => {
   const t = translations[lang].earlyAccess;
-  const [email, setEmail] = useState("");
+  const hero = translations[lang].hero;
+
+  const [form, setForm] = useState({ firstName: "", lastName: "", country: "", email: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [message, setMessage] = useState("");
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    if (!e.target.value.trim()) return;
+    const field = e.target.name as keyof typeof form;
+    const eventMap: Record<keyof typeof form, () => void> = {
+      firstName: () => Analytics.firstNameFilled(lang),
+      lastName:  () => Analytics.lastNameFilled(lang),
+      country:   () => Analytics.countryFilled(lang),
+      email:     () => Analytics.emailFilled(lang),
+    };
+    eventMap[field]?.();
+  };
+
+  const handleSubmit = async () => {
+    Analytics.submitClicked(lang);
+
+    if (!form.firstName || !form.lastName || !form.country || !form.email) {
+      setStatus("error");
+      setMessage(hero.errorEmpty);
+      Analytics.submitError(lang, "validation_empty");
+      return;
+    }
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, lang }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setStatus("success");
+        setMessage(hero.successMsg);
+        setForm({ firstName: "", lastName: "", country: "", email: "" });
+        Analytics.submitSuccess(lang);
+      } else {
+        setStatus("error");
+        setMessage(data.message ?? hero.errorNetwork);
+        Analytics.submitError(lang, data.message ?? "server_error");
+      }
+    } catch {
+      setStatus("error");
+      setMessage(hero.errorNetwork);
+      Analytics.submitError(lang, "network_error");
+    }
+  };
 
   return (
     <section className="flex w-full flex-col items-center px-4 md:px-8 py-20 md:py-24 bg-[#e9f1f0]">
       <div className="flex flex-col items-center gap-10 md:gap-12 w-full max-w-2xl">
         {/* Heading block */}
         <div className="flex flex-col items-center gap-4 md:gap-5 w-full">
-          <h1 className="[font-family:'Inter',Helvetica] font-black text-slate-900 text-4xl md:text-5xl text-center tracking-[0] md:tracking-[-1px] leading-10 md:leading-[1.15]">
+          <h2 className="[font-family:'Inter',Helvetica] font-black text-slate-900 text-4xl md:text-5xl text-center tracking-[0] md:tracking-[-1px] leading-10 md:leading-[1.15]">
             {t.heading.split("\n").map((line, i, arr) => (
               i < arr.length - 1 ? <span key={i}>{line}<br /></span> : <span key={i}>{line}</span>
             ))}
-          </h1>
-
+          </h2>
           <p className="[font-family:'Inter',Helvetica] font-normal text-slate-600 text-lg md:text-xl text-center tracking-[0] leading-7">
             {t.subheading}
           </p>
         </div>
 
-        {/* Form card */}
-        <Card className="relative w-full bg-white rounded-2xl border border-solid border-[#d3e4e1] shadow-[0px_8px_10px_-6px_#0000001a,0px_20px_25px_-5px_#0000001a]">
-          <CardContent className="flex flex-col items-start gap-4 p-6">
-            {/* Email input */}
-            <div className="w-full bg-[#e9f1f0] rounded-xl overflow-hidden px-6 py-[18px]">
-              <Input
-                className="border-0 bg-transparent p-0 h-auto shadow-none focus-visible:ring-0 [font-family:'Inter',Helvetica] font-normal text-gray-500 text-base tracking-[0] leading-normal placeholder:text-gray-500"
-                placeholder={t.emailPlaceholder}
-                type="email"
-                defaultValue={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
+        {/* Form card — identical style to the hero form */}
+        <Card className="w-full bg-white rounded-2xl border border-solid border-[#d3e4e1] shadow-[0px_8px_10px_-6px_#0000001a,0px_20px_25px_-5px_#0000001a]">
+          <CardContent className="p-3">
+            {status === "success" ? (
+              <div className="flex flex-col items-center gap-3 py-6 px-4 text-center">
+                <div className="w-10 h-10 rounded-full bg-[#1f70641a] flex items-center justify-center">
+                  <div className="w-4 h-4 rounded-full bg-[#1f7064]" />
+                </div>
+                <p className="font-bold text-slate-900 text-base [font-family:'Inter',Helvetica]">
+                  {message}
+                </p>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3 w-full">
+                {/* First Name + Last Name row */}
+                <div className="flex gap-2 w-full">
+                  <div className="relative flex-1">
+                    <div className="flex items-center w-full bg-[#e9f1f0] rounded-xl overflow-hidden">
+                      <img
+                        className="absolute left-3 w-4 h-auto z-10"
+                        alt="User icon"
+                        src="/figmaAssets/container-8.svg"
+                      />
+                      <Input
+                        data-testid="cta-input-first-name"
+                        name="firstName"
+                        value={form.firstName}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        className="pl-10 pr-4 pt-[13px] pb-3.5 bg-[#e9f1f0] border-none rounded-xl text-gray-500 text-sm [font-family:'Inter',Helvetica] font-normal leading-normal focus-visible:ring-0 focus-visible:ring-offset-0 h-auto placeholder:text-gray-500"
+                        placeholder={hero.firstName}
+                      />
+                    </div>
+                  </div>
+                  <div className="relative flex-1">
+                    <div className="flex items-center w-full bg-[#e9f1f0] rounded-xl overflow-hidden">
+                      <img
+                        className="absolute left-3 w-4 h-auto z-10"
+                        alt="User icon"
+                        src="/figmaAssets/container-8.svg"
+                      />
+                      <Input
+                        data-testid="cta-input-last-name"
+                        name="lastName"
+                        value={form.lastName}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        className="pl-10 pr-4 pt-[13px] pb-3.5 bg-[#e9f1f0] border-none rounded-xl text-gray-500 text-sm [font-family:'Inter',Helvetica] font-normal leading-normal focus-visible:ring-0 focus-visible:ring-offset-0 h-auto placeholder:text-gray-500"
+                        placeholder={hero.lastName}
+                      />
+                    </div>
+                  </div>
+                </div>
 
-            {/* CTA Button */}
-            <Button
-              className="w-full h-auto bg-[#1f7064] hover:bg-[#185d53] rounded-xl py-4 [font-family:'Inter',Helvetica] font-bold text-white text-base text-center leading-6"
-              onClick={() => {}}
-            >
-              {t.cta}
-            </Button>
+                {/* Country input */}
+                <div className="relative w-full">
+                  <div className="flex items-center w-full bg-[#e9f1f0] rounded-xl overflow-hidden">
+                    <img
+                      className="absolute left-3 w-4 h-auto z-10"
+                      alt="Country icon"
+                      src="/figmaAssets/container-3.svg"
+                    />
+                    <Input
+                      data-testid="cta-input-country"
+                      name="country"
+                      value={form.country}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      className="pl-10 pr-4 pt-[13px] pb-3.5 bg-[#e9f1f0] border-none rounded-xl text-gray-500 text-sm [font-family:'Inter',Helvetica] font-normal leading-normal focus-visible:ring-0 focus-visible:ring-offset-0 h-auto placeholder:text-gray-500"
+                      placeholder={hero.country}
+                    />
+                  </div>
+                </div>
 
-            {/* Disclaimer text */}
-            <div className="flex items-center justify-center w-full">
-              <p className="[font-family:'Inter',Helvetica] font-normal text-slate-400 text-xs text-center tracking-[0] leading-4">
-                {t.disclaimer}
-              </p>
-            </div>
+                {/* Email input */}
+                <div className="relative w-full">
+                  <div className="flex items-center w-full bg-[#e9f1f0] rounded-xl overflow-hidden">
+                    <img
+                      className="absolute left-3 w-5 h-auto z-10"
+                      alt="Email icon"
+                      src="/figmaAssets/container-6.svg"
+                    />
+                    <Input
+                      data-testid="cta-input-email"
+                      name="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      className="pl-10 pr-4 pt-[13px] pb-3.5 bg-[#e9f1f0] border-none rounded-xl text-gray-500 text-sm [font-family:'Inter',Helvetica] font-normal leading-normal focus-visible:ring-0 focus-visible:ring-offset-0 h-auto placeholder:text-gray-500"
+                      placeholder={hero.email}
+                      type="email"
+                    />
+                  </div>
+                </div>
+
+                {/* Error message */}
+                {status === "error" && (
+                  <p className="text-red-500 text-xs [font-family:'Inter',Helvetica] px-1">{message}</p>
+                )}
+
+                {/* Submit button */}
+                <Button
+                  data-testid="cta-button-join-waitlist"
+                  onClick={handleSubmit}
+                  disabled={status === "loading"}
+                  className="flex justify-center items-center gap-2 w-full bg-[#1f7064] hover:bg-[#185d52] rounded-xl py-4 h-auto disabled:opacity-70"
+                >
+                  <span className="font-bold text-white text-base text-center tracking-[0] leading-6 whitespace-nowrap [font-family:'Inter',Helvetica]">
+                    {status === "loading" ? hero.joiningBtn : t.cta}
+                  </span>
+                  {status !== "loading" && (
+                    <img
+                      className="flex-shrink-0"
+                      alt="Arrow icon"
+                      src="/figmaAssets/container-9.svg"
+                    />
+                  )}
+                </Button>
+
+                {/* Disclaimer */}
+                <div className="flex items-center justify-center w-full pb-1">
+                  <p className="[font-family:'Inter',Helvetica] font-normal text-slate-400 text-xs text-center tracking-[0] leading-4">
+                    {t.disclaimer}
+                  </p>
+                </div>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>

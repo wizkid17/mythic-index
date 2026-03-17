@@ -38,18 +38,13 @@ export const CoreFeaturesSection = ({ lang = "en" }: Props): JSX.Element => {
               className="relative w-full bg-white rounded-3xl overflow-hidden border border-solid border-[#d3e4e1] shadow-[0px_1px_2px_#0000000d]"
             >
               <CardContent className="flex flex-col gap-6 p-10">
-                {/* Icon and Badge Row */}
-                <div className="flex items-start justify-between">
+                {/* Icon */}
+                <div className="flex items-start">
                   <img
                     className="w-14 h-14"
                     alt="Overlay"
                     src={overlayImgs[index]}
                   />
-                  <div className="inline-flex items-start px-3 py-1 bg-[#c5a0591a] rounded-full">
-                    <span className="font-black text-[#c5a059] text-[10px] tracking-[2.00px] leading-[15px] whitespace-nowrap [font-family:'Inter',Helvetica]">
-                      {feature.badge}
-                    </span>
-                  </div>
                 </div>
 
                 {/* Title */}
