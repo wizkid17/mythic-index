@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertWaitlistSchema } from "@shared/schema";
 import { ZodError } from "zod";
+import { sendWaitlistWelcomeEmail } from "./resend";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -14,6 +15,13 @@ export async function registerRoutes(
     try {
       const data = insertWaitlistSchema.parse(req.body);
       const entry = await storage.createWaitlistEntry(data);
+
+      // Fire-and-forget welcome email — don't block the response
+      sendWaitlistWelcomeEmail({
+        toEmail: data.email,
+        firstName: data.firstName,
+      }).catch((err) => console.error("[email] welcome send failed:", err));
+
       res.status(201).json({ success: true, entry });
     } catch (err) {
       if (err instanceof ZodError) {
