@@ -6,7 +6,8 @@ export const translations = {
       joinWaitlist: "Join Waitlist",
     },
     hero: {
-      badge: "JOIN 2,300+ INVESTORS ALREADY ON THE WAITLIST",
+      badgePrefix: "JOIN ",
+      badgeSuffix: "+ INVESTORS ALREADY ON THE WAITLIST",
       headingBlack: "The Financial Index\nfor ",
       headingGreen: "Trading Cards",
       description:
@@ -124,7 +125,8 @@ export const translations = {
       joinWaitlist: "Unirse a la Lista",
     },
     hero: {
-      badge: "ÚNETE A MÁS DE 2.300 INVERSORES EN LA LISTA DE ESPERA",
+      badgePrefix: "ÚNETE A MÁS DE ",
+      badgeSuffix: " INVERSORES EN LA LISTA DE ESPERA",
       headingBlack: "El Índice Financiero\npara ",
       headingGreen: "Cartas Coleccionables",
       description:

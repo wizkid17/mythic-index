@@ -1,7 +1,7 @@
 import { type User, type InsertUser, type Waitlist, type InsertWaitlist, waitlist } from "@shared/schema";
 import { randomUUID } from "crypto";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
@@ -9,6 +9,7 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   createWaitlistEntry(entry: InsertWaitlist): Promise<Waitlist>;
   getAllWaitlistEntries(): Promise<Waitlist[]>;
+  getWaitlistCount(): Promise<number>;
 }
 
 export class MemStorage implements IStorage {
@@ -47,6 +48,10 @@ export class MemStorage implements IStorage {
   async getAllWaitlistEntries(): Promise<Waitlist[]> {
     return Array.from(this.waitlistEntries.values());
   }
+
+  async getWaitlistCount(): Promise<number> {
+    return this.waitlistEntries.size;
+  }
 }
 
 export class DbStorage implements IStorage {
@@ -67,6 +72,13 @@ export class DbStorage implements IStorage {
 
   async getAllWaitlistEntries(): Promise<Waitlist[]> {
     return db.select().from(waitlist).orderBy(waitlist.createdAt);
+  }
+
+  async getWaitlistCount(): Promise<number> {
+    const [{ count }] = await db
+      .select({ count: sql<number>`cast(count(*) as int)` })
+      .from(waitlist);
+    return count;
   }
 }
 

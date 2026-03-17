@@ -53,6 +53,12 @@ export async function registerRoutes(
     }
   });
 
+  // GET /api/waitlist/count – returns real signup count (used for live badge counter)
+  app.get("/api/waitlist/count", async (_req, res) => {
+    const count = await storage.getWaitlistCount();
+    res.json({ count });
+  });
+
   // GET /api/track/open – email open tracking pixel
   // Returns a 1×1 transparent GIF and sends a GA4 Measurement Protocol hit
   app.get("/api/track/open", async (req, res) => {

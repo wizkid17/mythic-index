@@ -1,9 +1,40 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { translations, type Lang } from "@/lib/translations";
 import { Analytics } from "@/lib/analytics";
+
+const BASE_COUNT = 1950;
+const ANIMATION_DURATION = 1800; // ms
+
+function useCountUp(target: number) {
+  const [display, setDisplay] = useState(BASE_COUNT);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (target === 0) return;
+    const start = Date.now();
+    const from = BASE_COUNT;
+
+    const step = () => {
+      const elapsed = Date.now() - start;
+      const progress = Math.min(elapsed / ANIMATION_DURATION, 1);
+      // Ease-out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.floor(from + eased * (target - from)));
+      if (progress < 1) {
+        rafRef.current = requestAnimationFrame(step);
+      }
+    };
+
+    rafRef.current = requestAnimationFrame(step);
+    return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); };
+  }, [target]);
+
+  return display;
+}
 
 interface Props {
   lang?: Lang;
@@ -15,11 +46,19 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
 
+  const { data: countData } = useQuery<{ count: number }>({
+    queryKey: ["/api/waitlist/count"],
+    staleTime: 60_000,
+  });
+
+  const total = BASE_COUNT + (countData?.count ?? 0);
+  const animatedCount = useCountUp(total);
+  const formattedCount = animatedCount.toLocaleString(lang === "es" ? "es-ES" : "en-US");
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  // Fire an analytics event when the user leaves a field with a non-empty value
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     if (!e.target.value.trim()) return;
     const field = e.target.name as keyof typeof form;
@@ -34,7 +73,6 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
 
   const handleSubmit = async () => {
     Analytics.submitClicked(lang);
-
     if (!form.firstName || !form.lastName || !form.country || !form.email) {
       setStatus("error");
       setMessage(t.errorEmpty);
@@ -73,7 +111,7 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
         <div className="flex flex-col flex-1 gap-8 min-w-0 w-full">
           {/* Badge + Heading grouped with 16px gap */}
           <div className="flex flex-col gap-4">
-            {/* Badge / waitlist pill */}
+            {/* Live counter badge */}
             <div className="inline-flex">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#1f70641a] rounded-full border border-solid border-[#1f706433]">
                 <div className="flex w-2 h-2 items-center justify-center relative flex-shrink-0">
@@ -81,7 +119,9 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
                   <div className="relative w-2 h-2 bg-[#1f7064] rounded-full" />
                 </div>
                 <div className="font-bold text-[#1f7064] text-xs tracking-[0.60px] leading-4 [font-family:'Inter',Helvetica]">
-                  {t.badge}
+                  {t.badgePrefix}
+                  <span className="tabular-nums">{formattedCount}</span>
+                  {t.badgeSuffix}
                 </div>
               </div>
             </div>
@@ -121,11 +161,7 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
                   <div className="flex gap-2 w-full">
                     <div className="relative flex-1">
                       <div className="flex items-center w-full bg-[#e9f1f0] rounded-xl overflow-hidden">
-                        <img
-                          className="absolute left-3 w-4 h-auto z-10"
-                          alt="User icon"
-                          src="/figmaAssets/container-8.svg"
-                        />
+                        <img className="absolute left-3 w-4 h-auto z-10" alt="User icon" src="/figmaAssets/container-8.svg" />
                         <Input
                           data-testid="input-first-name"
                           name="firstName"
@@ -139,11 +175,7 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
                     </div>
                     <div className="relative flex-1">
                       <div className="flex items-center w-full bg-[#e9f1f0] rounded-xl overflow-hidden">
-                        <img
-                          className="absolute left-3 w-4 h-auto z-10"
-                          alt="User icon"
-                          src="/figmaAssets/container-8.svg"
-                        />
+                        <img className="absolute left-3 w-4 h-auto z-10" alt="User icon" src="/figmaAssets/container-8.svg" />
                         <Input
                           data-testid="input-last-name"
                           name="lastName"
@@ -160,11 +192,7 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
                   {/* Country input */}
                   <div className="relative w-full">
                     <div className="flex items-center w-full bg-[#e9f1f0] rounded-xl overflow-hidden">
-                      <img
-                        className="absolute left-3 w-4 h-auto z-10"
-                        alt="Country icon"
-                        src="/figmaAssets/container-3.svg"
-                      />
+                      <img className="absolute left-3 w-4 h-auto z-10" alt="Country icon" src="/figmaAssets/container-3.svg" />
                       <Input
                         data-testid="input-country"
                         name="country"
@@ -180,11 +208,7 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
                   {/* Email input */}
                   <div className="relative w-full">
                     <div className="flex items-center w-full bg-[#e9f1f0] rounded-xl overflow-hidden">
-                      <img
-                        className="absolute left-3 w-5 h-auto z-10"
-                        alt="Email icon"
-                        src="/figmaAssets/container-6.svg"
-                      />
+                      <img className="absolute left-3 w-5 h-auto z-10" alt="Email icon" src="/figmaAssets/container-6.svg" />
                       <Input
                         data-testid="input-email"
                         name="email"
@@ -214,11 +238,7 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
                       {status === "loading" ? t.joiningBtn : t.joinBtn}
                     </span>
                     {status !== "loading" && (
-                      <img
-                        className="flex-shrink-0"
-                        alt="Arrow icon"
-                        src="/figmaAssets/container-9.svg"
-                      />
+                      <img className="flex-shrink-0" alt="Arrow icon" src="/figmaAssets/container-9.svg" />
                     )}
                   </Button>
                 </div>
@@ -229,11 +249,7 @@ export const FinancialIndexHeroSection = ({ lang = "en" }: Props): JSX.Element =
 
         {/* Right column: chart */}
         <div className="w-full md:flex-1 md:min-w-0">
-          <img
-            className="w-full h-auto"
-            alt="Financial chart"
-            src="/figmaAssets/container-10.svg"
-          />
+          <img className="w-full h-auto" alt="Financial chart" src="/figmaAssets/container-10.svg" />
         </div>
       </div>
     </div>
